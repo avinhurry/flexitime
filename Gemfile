@@ -52,7 +52,7 @@ group :development, :test do
   gem "rubocop-rails-omakase", require: false
 
   # Automatic Ruby code style checking tool
-  gem "rubocop", "~> 1.92"
+  gem "rubocop", "~> 1.93"
 
   # Docker integration for Rails apps
   gem "dockerfile-rails", ">= 1.6"
