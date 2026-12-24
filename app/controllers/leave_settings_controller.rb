@@ -6,7 +6,7 @@ class LeaveSettingsController < ApplicationController
 
   def update
     if @leave_setting.update(leave_setting_params)
-      redirect_to account_path, notice: "Leave settings updated."
+      redirect_to leave_bookings_path, notice: "Leave settings updated."
     else
       render :edit, status: :unprocessable_content
     end

@@ -1,0 +1,22 @@
+<div class="card !p-4">
+  <%= form_with model: @booking, class: "space-y-3" do |form| %>
+    <% @booking.errors.full_messages.each do |message| %>
+      <p class="text-sm text-rose-800" role="alert"><%= message %></p>
+    <% end %>
+    <h2 class="section-title"><%= @booking.persisted? ? "Edit leave" : "Add leave" %></h2>
+    <div class="mt-2 grid gap-3 sm:grid-cols-2">
+      <div>
+        <%= form.label :starts_on, "Start date", class: "label" %>
+        <%= form.date_field :starts_on, required: true, class: "input mt-1" %>
+      </div>
+      <div>
+        <%= form.label :ends_on, "End date (optional)", class: "label" %>
+        <%= form.date_field :ends_on, class: "input mt-1" %>
+      </div>
+    </div>
+    <div class="flex items-center gap-2">
+      <%= form.submit "Save leave", class: "btn" %>
+      <%= link_to @booking.persisted? ? "Cancel" : "Clear", leave_bookings_path(date: @date), class: "btn-ghost" %>
+    </div>
+  <% end %>
+</div>
