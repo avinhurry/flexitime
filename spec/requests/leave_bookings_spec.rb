@@ -61,15 +61,35 @@ RSpec.describe "Annual leave", type: :request do
       expect(calendar).to have_css("button[aria-label='15 Apr 2028, Weekend']")
     end
 
-    it "shows the overlap before saving when the last day is already booked" do
+    it "previews a single day when the end date is blank" do
+      post preview_leave_bookings_path, params: {
+        leave_booking: { starts_on: monday, ends_on: "" }, calendar: "1"
+      }
+
+      expect(response).to have_http_status(:ok)
+      expect(response.parsed_body["message"]).to eq("1 day · 24 remaining after saving")
+      expect(response.parsed_body["calendar"]).to include("April 2028")
+    end
+
+    it "leaves out the calendar when the end date is before the start date" do
+      post preview_leave_bookings_path, params: {
+        leave_booking: { starts_on: monday, ends_on: monday - 1 }, calendar: "1"
+      }
+
+      expect(response).to have_http_status(:unprocessable_content)
+      expect(response.parsed_body).not_to have_key("calendar")
+    end
+
+    it "shows the calendar and the overlap when the last day is already booked" do
       user.leave_bookings.create!(starts_on: monday + 3)
 
       post preview_leave_bookings_path, params: {
-        leave_booking: { starts_on: monday, ends_on: monday + 3 }
+        leave_booking: { starts_on: monday, ends_on: monday + 3 }, calendar: "1"
       }
 
       expect(response).to have_http_status(:unprocessable_content)
       expect(response.parsed_body["message"]).to eq("You already have leave booked on 13 Apr 2028.")
+      expect(response.parsed_body["calendar"]).to include("13 Apr 2028, Booked")
       expect(user.leave_bookings.count).to eq(1)
     end
 

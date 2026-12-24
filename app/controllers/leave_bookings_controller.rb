@@ -28,22 +28,29 @@ class LeaveBookingsController < ApplicationController
   end
 
   def preview
-    @booking = params[:id].present? ? Current.user.leave_bookings.find(params[:id]) : Current.user.leave_bookings.build
+    bookings = Current.user.leave_bookings
+    @booking = params[:id].present? ? bookings.find(params[:id]) : bookings.build
     @booking.assign_attributes(booking_params)
-    valid = @booking.valid?
-    preview = AnnualLeave::Preview.new(@booking) if valid
-    result = { message: valid ? helpers.preview_message(preview) : @booking.errors.full_messages.to_sentence }
 
-    if params[:calendar] && @booking.starts_on && @booking.ends_on && @booking.starts_on <= @booking.ends_on
-      @year = Current.user.leave_setting.year_for(selected_date)
-      @calendar = AnnualLeave::Calendar.new(@booking, date: @booking.ends_on, other_date: @booking.starts_on)
-      result[:calendar] = render_to_string(partial: "leave_bookings/calendar", formats: [ :html ])
+    if @booking.valid?
+      result = { message: helpers.preview_message(AnnualLeave::Preview.new(@booking)) }
+      status = :ok
+    else
+      result = { message: @booking.errors.full_messages.to_sentence }
+      status = :unprocessable_content
     end
 
-    render json: result, status: valid ? :ok : :unprocessable_content
+    result[:calendar] = preview_calendar if params[:calendar] && @booking.valid_date_range?
+    render json: result, status: status
   end
 
   private
+
+  def preview_calendar
+    @year = Current.user.leave_setting.year_for(selected_date)
+    @calendar = AnnualLeave::Calendar.new(@booking, date: @booking.ends_on, other_date: @booking.starts_on)
+    render_to_string(partial: "leave_bookings/calendar", formats: [ :html ])
+  end
 
   def require_settings
     redirect_to edit_leave_settings_path unless Current.user.leave_setting

@@ -7,6 +7,10 @@ class LeaveBooking < ApplicationRecord
   validates :starts_on, :ends_on, presence: true
   validate :check_dates
 
+  def valid_date_range?
+    starts_on.present? && ends_on.present? && starts_on <= ends_on
+  end
+
   def working_dates(range, holidays)
     first = [ starts_on, range.begin ].max
     last = [ ends_on, range.end ].min
@@ -21,7 +25,7 @@ class LeaveBooking < ApplicationRecord
 
   def check_dates
     return if errors.any?
-    if ends_on < starts_on
+    unless valid_date_range?
       errors.add(:ends_on, "must be on or after the start date")
       return
     end
