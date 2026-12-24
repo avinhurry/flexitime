@@ -1,5 +1,5 @@
-<section data-leave-calendar-target="<%= month == @next_month ? "continuation" : "month" %>"
-         data-month="<%= month.begin.strftime("%Y-%m") %>" <%= "hidden" if month == @next_month %>>
+<section data-leave-calendar-target="<%= month == @calendar.next_month ? "continuation" : "month" %>"
+         data-month="<%= month.begin.strftime("%Y-%m") %>" <%= "hidden" if month == @calendar.next_month %>>
   <h2 class="section-title flex h-10 items-center justify-center"><%= month.begin.strftime("%B %Y") %></h2>
   <div class="mt-3 grid grid-cols-7 gap-1 text-center text-xs font-semibold text-slate-500">
     <% %w[Mon Tue Wed Thu Fri Sat Sun].each do |weekday| %>
@@ -11,8 +11,8 @@
        data-action="pointerdown->leave-calendar#start pointermove->leave-calendar#move pointerup->leave-calendar#finish pointercancel->leave-calendar#cancel">
     <% (month.begin.cwday - 1).times do %><span></span><% end %>
     <% month.each do |date| %>
-      <% holiday = @holidays[date] %>
-      <% booking = @bookings_by_date[date] %>
+      <% holiday = @calendar.holidays[date] %>
+      <% booking = @calendar.bookings_by_date[date] %>
       <% description = calendar_day_label(date, holiday, booking) %>
       <button type="button" class="leave-day <%= calendar_day_colour(date, holiday, booking) %>"
               aria-label="<%= description %>" title="<%= description %>" aria-pressed="false"

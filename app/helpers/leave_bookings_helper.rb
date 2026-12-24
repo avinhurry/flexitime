@@ -23,6 +23,19 @@ module LeaveBookingsHelper
     number_with_precision(value, precision: 2, strip_insignificant_zeros: true)
   end
 
+  def preview_message(preview)
+    if preview.spans_more_than_two_years?
+      return "This booking spans more than two leave years. Check each balance after saving."
+    end
+
+    deductions = preview.deductions
+    deductions.map do |deduction|
+      prefix = "#{format_date(deduction.year_start)} onwards · " if deductions.many?
+      days = pluralize(leave_days(deduction.days), "day")
+      "#{prefix}#{days} · #{leave_days(deduction.remaining)} remaining after saving"
+    end.join("\n")
+  end
+
   def balance_colour(label, value)
     return "text-slate-900" unless label == "Remaining"
 

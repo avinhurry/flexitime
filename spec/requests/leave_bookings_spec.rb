@@ -139,8 +139,21 @@ RSpec.describe "Annual leave", type: :request do
         leave_booking: { starts_on: "2027-03-31", ends_on: "2027-04-02" }
       }
 
-      expect(response.parsed_body["message"]).to include("1 day · 24 remaining", "2 days · 23 remaining")
+      expect(response.parsed_body["message"]).to eq(
+        "1 Apr 2026 onwards · 1 day · 24 remaining after saving\n" \
+        "1 Apr 2027 onwards · 2 days · 23 remaining after saving"
+      )
       expect(user.leave_bookings).to be_empty
+    end
+
+    it "asks the user to check each balance for bookings spanning more than two leave years" do
+      post preview_leave_bookings_path, params: {
+        leave_booking: { starts_on: "2027-03-31", ends_on: "2028-04-01" }
+      }
+
+      expect(response.parsed_body["message"]).to eq(
+        "This booking spans more than two leave years. Check each balance after saving."
+      )
     end
 
     it "only allows the owner to edit or delete leave" do
