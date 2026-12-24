@@ -1,0 +1,63 @@
+<% content_for :title, "Annual leave" %>
+<div class="flex flex-wrap items-center justify-between gap-3">
+  <div>
+    <h1 class="text-2xl font-semibold text-slate-900 sm:text-3xl">Annual leave</h1>
+    <p class="muted"><%= format_date(@year.begin) %> to <%= format_date(@year.end) %></p>
+  </div>
+  <%= link_to "Settings", edit_leave_settings_path(date: @date), class: "btn-secondary" %>
+</div>
+
+<div class="card mt-4 !px-3 !py-4 sm:!p-6">
+  <div class="grid grid-cols-3 gap-1 text-center">
+    <% { "Entitlement" => @balance.entitlement, "Booked" => @balance.booked, "Remaining" => @balance.remaining }.each do |label, value| %>
+      <div>
+        <p class="text-xs text-slate-500 sm:text-sm"><%= label %></p>
+        <p class="text-2xl font-semibold <%= balance_colour(label, value) %>"><%= leave_days(value) %></p>
+      </div>
+    <% end %>
+  </div>
+</div>
+
+<% if @missing_years.any? %>
+  <p class="mt-4 text-sm text-amber-900" role="status">
+    Bank holidays for <%= @missing_years.to_sentence %> are unavailable. The balance may change when they are published.
+  </p>
+<% end %>
+
+<div class="leave-planner mt-5 grid items-start gap-4"
+     data-controller="leave-calendar" data-leave-calendar-preview-url-value="<%= preview_leave_bookings_path(id: @booking.id, date: @date) %>">
+  <div class="card min-w-0 !p-3 sm:!p-5">
+    <div data-leave-calendar-target="calendar">
+      <%= render "calendar" %>
+    </div>
+    <p class="muted mt-4 text-center">Tap the first and last days or drag across dates. The next month appears as you drag.</p>
+  </div>
+  <%= render "form" %>
+</div>
+
+<div class="mt-8 flex flex-wrap items-center justify-between gap-2">
+  <h2 class="section-title" id="bookings">Booked leave</h2>
+  <div class="flex">
+    <%= link_to "Previous year", leave_bookings_path(date: @date.prev_year), class: "btn-ghost" %>
+    <%= link_to "Next year", leave_bookings_path(date: @date.next_year), class: "btn-ghost" %>
+  </div>
+</div>
+
+<div class="mt-4 space-y-3">
+  <% @balance.bookings.each do |booking| %>
+    <div class="card flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <p class="font-medium"><%= link_to booking_dates(booking), leave_bookings_path(date: booking.starts_on), class: "hover:underline" %></p>
+        <p class="muted"><%= pluralize(@balance.days_for(booking), "day") %> this leave year</p>
+      </div>
+      <div class="flex items-center gap-2">
+        <%= link_to "Edit", edit_leave_booking_path(booking), class: "btn-ghost" %>
+        <%= button_to "Delete", leave_booking_path(booking), method: :delete, class: "btn-danger",
+          data: { turbo_confirm: "Delete this leave booking? This cannot be undone." } %>
+      </div>
+    </div>
+  <% end %>
+  <% if @balance.bookings.empty? %>
+    <p class="muted">No leave booked this year.</p>
+  <% end %>
+</div>

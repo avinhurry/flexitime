@@ -47,6 +47,25 @@ erDiagram
     datetime updated_at
   }
   Session }o--|| User : belongs_to
+  LeaveSetting {
+    integer id
+    integer user_id
+    decimal entitlement
+    integer start_day
+    integer start_month
+    datetime created_at
+    datetime updated_at
+  }
+  LeaveSetting |o--|| User : belongs_to
+  LeaveBooking {
+    integer id
+    integer user_id
+    date starts_on
+    date ends_on
+    datetime created_at
+    datetime updated_at
+  }
+  LeaveBooking }o--|| User : belongs_to
   DayCredit {
     integer id
     integer user_id
@@ -58,4 +77,11 @@ erDiagram
     datetime updated_at
   }
   DayCredit }o--|| User : belongs_to
+  BankHoliday {
+    integer id
+    date date
+    string title
+    datetime created_at
+    datetime updated_at
+  }
 ```

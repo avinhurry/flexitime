@@ -75,10 +75,10 @@ RSpec.configure do |config|
   # arbitrary gems may also be filtered via:
   # config.filter_gems_from_backtrace("gem name")
 
-  config.before(:each, type: :system) do
-    driver = ENV.fetch("SYSTEM_TEST_DRIVER", "rack_test")
+  config.filter_run_excluding js: true unless ENV["SYSTEM_TEST_DRIVER"] == "selenium"
 
-    if driver == "selenium"
+  config.before(:each, type: :system) do |example|
+    if example.metadata[:js]
       driven_by :selenium, using: :headless_chrome, screen_size: [ 1400, 1400 ]
     else
       driven_by :rack_test

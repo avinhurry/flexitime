@@ -69,6 +69,75 @@
     @apply inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-4 py-2 text-sm text-slate-600;
   }
 
+  .leave-setting-row {
+    @apply grid items-center gap-2 sm:grid-cols-[1fr_14rem] sm:gap-4;
+  }
+
+  .leave-control {
+    @apply flex w-full max-w-56 shadow-sm ring-1 ring-slate-200;
+  }
+
+  .leave-step {
+    @apply size-11 shrink-0 cursor-pointer rounded-full bg-white text-xl text-slate-800 shadow-sm ring-1 ring-black/5 transition hover:bg-orange-100 focus-visible:outline-2 focus-visible:outline-brand active:bg-brand disabled:cursor-default disabled:bg-transparent disabled:text-slate-400 disabled:shadow-none disabled:ring-0;
+  }
+
+  .leave-amount {
+    @apply box-content min-w-[2ch] max-w-[6ch] rounded-md px-2 text-center text-xl font-semibold tabular-nums text-slate-900 focus-visible:outline-2 focus-visible:outline-brand;
+    field-sizing: content;
+    appearance: textfield;
+  }
+
+  .leave-amount::-webkit-inner-spin-button,
+  .leave-amount::-webkit-outer-spin-button {
+    appearance: none;
+  }
+
+  .leave-date {
+    @apply cursor-pointer appearance-none rounded-xl bg-transparent text-slate-900 focus:outline-none;
+  }
+
+  @media (min-width: 48rem) {
+    .leave-months-paired {
+      @apply grid-cols-2;
+    }
+
+    /* Keep the first month under the pointer until the drag finishes. */
+    .leave-planner:not(:has(.leave-months-paired)),
+    .leave-months-paired.is-dragging {
+      grid-template-columns: minmax(0, 1fr) 19rem;
+      column-gap: 1rem;
+    }
+
+    .leave-planner:has(.leave-months-paired) .leave-date-fields {
+      @apply grid-cols-2;
+    }
+  }
+
+  .leave-day {
+    @apply relative flex h-11 cursor-pointer flex-col items-center justify-center rounded-lg hover:ring-1 hover:ring-slate-400;
+  }
+
+  .leave-day[aria-pressed="true"] {
+    @apply bg-orange-200 text-slate-900;
+  }
+
+  .leave-day[data-edge] {
+    @apply bg-brand text-black;
+  }
+
+  .leave-day[data-edge]::after {
+    content: "";
+    @apply absolute size-2 rounded-full bg-orange-800 ring-2 ring-white;
+  }
+
+  .leave-day[data-edge="first"]::after {
+    left: 0;
+  }
+
+  .leave-day[data-edge="last"]::after {
+    right: 0;
+  }
+
   .pulse-dot {
     @apply inline-block h-2.5 w-2.5 rounded-full bg-brand;
     animation: pulse-dot 1.4s ease-in-out infinite;
