@@ -1,4 +1,24 @@
 module LeaveBookingsHelper
+  def month_path(date)
+    @booking.persisted? ? edit_leave_booking_path(@booking, date: date) : leave_bookings_path(date: date)
+  end
+
+  def calendar_day_label(date, holiday, booking)
+    label = [ format_date(date), holiday ]
+    label << "Weekend" if date.on_weekend?
+    label << "Booked" if booking
+    label << "Start of leave year" if date == @year.begin
+    label.compact.join(", ")
+  end
+
+  def calendar_day_colour(date, holiday, booking)
+    return "bg-teal-100 text-teal-900" if holiday
+    return "bg-slate-100 text-slate-500" if date.on_weekend?
+    return "bg-brand" if booking
+
+    @year.cover?(date) ? "text-slate-900" : "text-slate-400"
+  end
+
   def leave_days(value)
     number_with_precision(value, precision: 2, strip_insignificant_zeros: true)
   end

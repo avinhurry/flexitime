@@ -24,7 +24,14 @@
   </p>
 <% end %>
 
-<div class="mt-5">
+<div class="leave-planner mt-5 grid items-start gap-4"
+     data-controller="leave-calendar" data-leave-calendar-preview-url-value="<%= preview_leave_bookings_path(id: @booking.id, date: @date) %>">
+  <div class="card min-w-0 !p-3 sm:!p-5">
+    <div data-leave-calendar-target="calendar">
+      <%= render "calendar" %>
+    </div>
+    <p class="muted mt-4 text-center">Tap the first and last days or drag across dates. The next month appears as you drag.</p>
+  </div>
   <%= render "form" %>
 </div>
 

@@ -1,21 +1,25 @@
 <div class="card !p-4">
-  <%= form_with model: @booking, class: "space-y-3" do |form| %>
+  <%= form_with model: @booking, data: { action: "input->leave-calendar#update" }, class: "space-y-3" do |form| %>
     <% @booking.errors.full_messages.each do |message| %>
       <p class="text-sm text-rose-800" role="alert"><%= message %></p>
     <% end %>
-    <h2 class="section-title"><%= @booking.persisted? ? "Edit leave" : "Add leave" %></h2>
-    <div class="mt-2 grid gap-3 sm:grid-cols-2">
-      <div>
-        <%= form.label :starts_on, "Start date", class: "label" %>
-        <%= form.date_field :starts_on, required: true, class: "input mt-1" %>
+    <h2 class="section-title" data-leave-calendar-target="heading"><%= @booking.persisted? ? "Edit leave" : "Add leave" %></h2>
+    <div class="muted whitespace-pre-line" aria-live="polite" data-leave-calendar-target="preview"></div>
+    <details open data-leave-calendar-target="fields" data-collapse="<%= @booking.new_record? && @booking.errors.empty? %>">
+      <summary class="cursor-pointer py-1 text-sm font-medium text-slate-700">Enter dates manually</summary>
+      <div class="leave-date-fields mt-2 grid gap-3">
+        <div>
+          <%= form.label :starts_on, "Start date", class: "label" %>
+          <%= form.date_field :starts_on, required: true, class: "input mt-1", data: { leave_calendar_target: "start" } %>
+        </div>
+        <div>
+          <%= form.label :ends_on, "End date (optional)", class: "label" %>
+          <%= form.date_field :ends_on, class: "input mt-1", data: { leave_calendar_target: "end" } %>
+        </div>
       </div>
-      <div>
-        <%= form.label :ends_on, "End date (optional)", class: "label" %>
-        <%= form.date_field :ends_on, class: "input mt-1" %>
-      </div>
-    </div>
+    </details>
     <div class="flex items-center gap-2">
-      <%= form.submit "Save leave", class: "btn" %>
+      <%= form.submit "Save leave", class: "btn", data: { leave_calendar_target: "save" } %>
       <%= link_to @booking.persisted? ? "Cancel" : "Clear", leave_bookings_path(date: @date), class: "btn-ghost" %>
     </div>
   <% end %>

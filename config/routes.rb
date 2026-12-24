@@ -12,7 +12,9 @@ Rails.application.routes.draw do
   get "account", to: "home#index"
   get "account/work-schedule", to: "work_schedules#edit", as: :edit_work_schedule
   patch "account/work-schedule", to: "work_schedules#update", as: :work_schedule
-  resources :leave_bookings, except: [ :new, :show ], path: "annual-leave"
+  resources :leave_bookings, except: [ :new, :show ], path: "annual-leave" do
+    post :preview, on: :collection
+  end
   resource :leave_settings, only: [ :edit, :update ], path: "leave-settings"
   root "time_entries#index"
   resources :time_entries, only: [ :index, :show, :new, :create, :edit, :update, :destroy ], path: "time-entries" do
