@@ -71,7 +71,7 @@ class LeaveBookingsController < ApplicationController
     @date = date
     @balance = AnnualLeave::Balance.new(Current.user, date)
     @year = @balance.year
-    @missing_years = (@year.begin.year..@year.end.year).to_a - BankHoliday.pluck(:date).map(&:year)
+    @missing_years = BankHoliday.missing_years(@year)
 
     if params[:from].present?
       # Keep the first date in view while the user looks for the end date.
