@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_24_182439) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_24_182443) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -32,6 +32,16 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_24_182439) do
     t.bigint "user_id", null: false
     t.index ["user_id", "credit_date"], name: "index_day_credits_on_user_id_and_credit_date"
     t.index ["user_id"], name: "index_day_credits_on_user_id"
+  end
+
+  create_table "leave_bookings", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.date "ends_on", null: false
+    t.date "starts_on", null: false
+    t.datetime "updated_at", null: false
+    t.bigint "user_id", null: false
+    t.index ["user_id", "starts_on", "ends_on"], name: "index_leave_bookings_on_user_id_and_starts_on_and_ends_on"
+    t.index ["user_id"], name: "index_leave_bookings_on_user_id"
   end
 
   create_table "leave_settings", force: :cascade do |t|
@@ -94,6 +104,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_24_182439) do
 
   add_foreign_key "day_credits", "users"
   add_foreign_key "sessions", "users"
+  add_foreign_key "leave_bookings", "users"
   add_foreign_key "leave_settings", "users"
   add_foreign_key "time_entries", "users"
   add_foreign_key "time_entry_breaks", "time_entries"
