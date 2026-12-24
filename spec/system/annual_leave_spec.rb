@@ -15,63 +15,61 @@ RSpec.feature "Annual leave", type: :system do
     then_i_see_one_day_booked_and_the_remaining_balance
   end
 
-  if ENV["SYSTEM_TEST_DRIVER"] == "selenium"
-    scenario "adjusts the entitlement by half a day and changes the start month" do
-      given_i_am_signed_in_as(user)
-      and_i_have_an_entitlement_of(25)
-      when_i_add_half_a_day
-      then_my_entitlement_is(25.5)
-      when_i_subtract_half_a_day
-      then_my_entitlement_is(25)
+  scenario "adjusts the entitlement by half a day and changes the start month", :js do
+    given_i_am_signed_in_as(user)
+    and_i_have_an_entitlement_of(25)
+    when_i_add_half_a_day
+    then_my_entitlement_is(25.5)
+    when_i_subtract_half_a_day
+    then_my_entitlement_is(25)
 
-      when_i_change_the_start_month_to_january
-      then_my_leave_year_starts_in_january
-    end
+    when_i_change_the_start_month_to_january
+    then_my_leave_year_starts_in_january
+  end
 
-    scenario "selects a range on the calendar and previews the balance" do
-      given_i_am_signed_in_as(user)
-      and_i_have_an_entitlement_of(25)
-      when_i_select_leave_from("2028-04-10", to: "2028-04-13")
-      then_i_see_the_preview(days: 4, remaining: 21)
+  scenario "selects a range on the calendar and previews the balance", :js do
+    given_i_am_signed_in_as(user)
+    and_i_have_an_entitlement_of(25)
+    when_i_select_leave_from("2028-04-10", to: "2028-04-13")
+    then_i_see_the_preview(days: 4, remaining: 21)
 
-      when_i_save_my_leave
-      then_i_see_days_booked(4)
-    end
+    when_i_save_my_leave
+    then_i_see_days_booked(4)
+  end
 
-    scenario "keeps the selected dates when the last day is already booked" do
-      given_i_am_signed_in_as(user)
-      and_i_have_an_entitlement_of(25)
-      and_i_have_leave_booked_on("2028-04-13")
-      when_i_select_leave_from("2028-04-10", to: "2028-04-13")
+  scenario "keeps the selected dates when the last day is already booked", :js do
+    given_i_am_signed_in_as(user)
+    and_i_have_an_entitlement_of(25)
+    and_i_have_leave_booked_on("2028-04-13")
+    when_i_select_leave_from("2028-04-10", to: "2028-04-13")
 
-      then_i_see_the_booking_conflict
-      and_the_dates_are_still_selected
-      and_i_cannot_save_my_leave
-    end
+    then_i_see_the_booking_conflict
+    and_the_dates_are_still_selected
+    and_i_cannot_save_my_leave
+  end
 
-    scenario "drags from December into January without releasing the mouse" do
-      given_i_am_signed_in_as(user)
-      and_i_have_an_entitlement_of(25)
-      and_the_bank_holidays_have_been_imported
-      when_i_drag_from_december_into_january
-      then_i_see_the_selection_across_both_months
-      and_the_date_is_excluded("2026-01-01")
-      then_i_see_the_preview(days: 5, remaining: 20)
+  scenario "drags from December into January without releasing the mouse", :js do
+    given_i_am_signed_in_as(user)
+    and_i_have_an_entitlement_of(25)
+    and_the_bank_holidays_have_been_imported
+    when_i_drag_from_december_into_january
+    then_i_see_the_selection_across_both_months
+    and_the_date_is_excluded("2026-01-01")
+    then_i_see_the_preview(days: 5, remaining: 20)
 
-      when_i_save_my_leave
-      then_i_see_days_booked(5)
-    end
+    when_i_save_my_leave
+    then_i_see_days_booked(5)
+  end
 
-    scenario "selects leave across two months and clears the dates" do
-      given_i_am_signed_in_as(user)
-      and_i_have_an_entitlement_of(25)
-      when_i_select_leave_across_two_months
-      then_i_see_the_selection_across_both_months
-      and_the_date_is_excluded("2025-12-27")
+  scenario "selects leave across two months and clears the dates", :js do
+    given_i_am_signed_in_as(user)
+    and_i_have_an_entitlement_of(25)
+    when_i_select_leave_across_two_months
+    then_i_see_the_selection_across_both_months
+    and_the_date_is_excluded("2025-12-27")
 
-      when_i_clear_the_dates
-      then_i_see_one_month_with_no_dates_selected
-    end
+    when_i_clear_the_dates
+    then_i_see_one_month_with_no_dates_selected
   end
 
   def given_i_am_signed_in_as(user)
@@ -87,7 +85,6 @@ RSpec.feature "Annual leave", type: :system do
   end
 
   def and_i_book_a_day_off_manually
-    find("details:not([open]) summary", text: "Enter dates manually").click if ENV["SYSTEM_TEST_DRIVER"] == "selenium"
     fill_in "Start date", with: Date.new(2028, 4, 10)
     expect(page).not_to have_select("First day")
     expect(page).not_to have_select("Last day")
