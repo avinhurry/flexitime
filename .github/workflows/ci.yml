@@ -65,8 +65,6 @@ jobs:
         run: bin/rails db:prepare
 
       - name: Run specs
-        env:
-          SYSTEM_TEST_DRIVER: selenium
         run: bundle exec rspec
 
       - name: Keep screenshots from failed system tests

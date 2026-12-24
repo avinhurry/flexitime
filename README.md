@@ -71,7 +71,7 @@ Then visit: http://localhost:3000
 bundle exec rspec
 ```
 
-CI also runs the JavaScript system specs in headless Chrome. To include them locally, run
+JavaScript system specs are skipped by default, including in CI. To include them locally with headless Chrome, run
 
 ```sh
 SYSTEM_TEST_DRIVER=selenium bundle exec rspec
