@@ -69,6 +69,33 @@
     @apply inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-4 py-2 text-sm text-slate-600;
   }
 
+  .leave-setting-row {
+    @apply grid items-center gap-2 sm:grid-cols-[1fr_14rem] sm:gap-4;
+  }
+
+  .leave-control {
+    @apply flex w-full max-w-56 shadow-sm ring-1 ring-slate-200;
+  }
+
+  .leave-step {
+    @apply size-11 shrink-0 cursor-pointer rounded-full bg-white text-xl text-slate-800 shadow-sm ring-1 ring-black/5 transition hover:bg-orange-100 focus-visible:outline-2 focus-visible:outline-brand active:bg-brand disabled:cursor-default disabled:bg-transparent disabled:text-slate-400 disabled:shadow-none disabled:ring-0;
+  }
+
+  .leave-amount {
+    @apply box-content min-w-[2ch] max-w-[6ch] rounded-md px-2 text-center text-xl font-semibold tabular-nums text-slate-900 focus-visible:outline-2 focus-visible:outline-brand;
+    field-sizing: content;
+    appearance: textfield;
+  }
+
+  .leave-amount::-webkit-inner-spin-button,
+  .leave-amount::-webkit-outer-spin-button {
+    appearance: none;
+  }
+
+  .leave-date {
+    @apply cursor-pointer appearance-none rounded-xl bg-transparent text-slate-900 focus:outline-none;
+  }
+
   .pulse-dot {
     @apply inline-block h-2.5 w-2.5 rounded-full bg-brand;
     animation: pulse-dot 1.4s ease-in-out infinite;

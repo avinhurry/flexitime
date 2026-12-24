@@ -3,6 +3,8 @@ class User < ApplicationRecord
   has_many :day_credits, dependent: :destroy
   has_many :week_entries, dependent: :destroy
 
+  has_one :leave_setting, dependent: :destroy
+
   has_secure_password
 
   attribute :contracted_hours, :integer, default: 37
