@@ -15,6 +15,24 @@ RSpec.feature "Annual leave", type: :system do
     then_i_see_one_day_booked_and_the_remaining_balance
   end
 
+  scenario "returns to the same month after opening settings from annual leave" do
+    given_i_am_signed_in_as(user)
+    and_i_have_an_entitlement_of(25)
+    when_i_open_settings_from_annual_leave
+    and_i_go_back
+
+    then_i_see_the_same_month
+  end
+
+  scenario "returns to my account after opening leave settings from there" do
+    given_i_am_signed_in_as(user)
+    and_i_have_an_entitlement_of(25)
+    when_i_open_leave_settings_from_my_account
+    and_i_go_back
+
+    then_i_see_my_account
+  end
+
   scenario "adjusts the entitlement by half a day and changes the start month", :js do
     given_i_am_signed_in_as(user)
     and_i_have_an_entitlement_of(25)
@@ -98,6 +116,29 @@ RSpec.feature "Annual leave", type: :system do
 
   def and_i_have_an_entitlement_of(days)
     user.create_leave_setting!(start_day: 1, start_month: 4, entitlement: days)
+  end
+
+  def when_i_open_settings_from_annual_leave
+    visit leave_bookings_path(date: "2028-04-10")
+    click_link "Settings"
+  end
+
+  def when_i_open_leave_settings_from_my_account
+    visit account_path
+    click_link "Leave settings"
+  end
+
+  def and_i_go_back
+    click_link "Back"
+  end
+
+  def then_i_see_the_same_month
+    expect(page).to have_current_path(leave_bookings_path(date: "2028-04-10"))
+    expect(page).to have_css("h2", text: "April 2028")
+  end
+
+  def then_i_see_my_account
+    expect(page).to have_current_path(account_path)
   end
 
   def when_i_add_half_a_day
