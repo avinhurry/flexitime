@@ -7,7 +7,7 @@
 ![License](https://img.shields.io/badge/license-MIT-green.svg)
 
 Flexitime is a small Rails app for tracking clock-in/clock-out time, lunch
-breaks, and weekly hour balances.
+breaks, weekly hour balances and annual leave.
 
 It's designed around compressed working weeks (37 hours by default), with
 carry-over between weeks so overtime or shortfalls roll forward automatically.
@@ -20,6 +20,7 @@ complexity of a full HR system.
 - Weekly totals showing required hours and running balance
 - Automatic carry over of credit/debt between weeks
 - Configurable contracted hours and working days per user
+- Annual leave calendar with bank holidays in England and Wales
 - Simple personal time tracking workflow (not a full HR system)
 
 ## Screenshots
@@ -71,8 +72,8 @@ bundle exec rspec
 ```
 
 ## Documentation
-- Domain model: [documentation/domain-model.md](documentation/domain-model.md)
-- Roadmap: [documentation/ROADMAP.md](documentation/ROADMAP.md)
+- [Domain model](documentation/domain-model.md)
+- [Roadmap](documentation/ROADMAP.md)
 
 ## Notes
 - Weeks start on Monday (Mon-Sun).
